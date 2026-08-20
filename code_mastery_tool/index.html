@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code Mastery - Python & C++ 学习之旅</title>
+    <style>
+        :root {
+            --bg-color: #f5f1e6;
+            --line-color: #2c2c2c;
+            --accent-color: #8b7355;
+            --hover-color: #a68b6c;
+            --text-color: #3a3a3a;
+            --card-bg: #faf6eb;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Courier New', monospace;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                linear-gradient(var(--line-color) 1px, transparent 1px),
+                linear-gradient(90deg, var(--line-color) 1px, transparent 1px);
+            background-size: 40px 40px;
+            background-position: center center;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: var(--line-color);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            position: relative;
+            display: inline-block;
+        }
+
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            height: 2px;
+            background-color: var(--line-color);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background-color: rgba(44, 44, 44, 0.1);
+            border: 2px solid var(--line-color);
+            border-radius: 4px;
+            margin: 2rem 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: var(--line-color);
+            width: 0%;
+            transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 10px;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.3);
+            animation: shimmer 1.5s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .module-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .module-card {
+            background-color: var(--card-bg);
+            border: 2px solid var(--line-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.8s ease-out backwards;
+        }
+
+        .module-card:nth-child(1) { animation-delay: 0.2s; }
+        .module-card:nth-child(2) { animation-delay: 0.4s; }
+        .module-card:nth-child(3) { animation-delay: 0.6s; }
+        .module-card:nth-child(4) { animation-delay: 0.8s; }
+
+        .module-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 8px 8px 0px var(--line-color);
+            background-color: #fff;
+        }
+
+        .module-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(139, 115, 85, 0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .module-card:hover::before {
+            opacity: 1;
+        }
+
+        .module-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--line-color);
+            transition: transform 0.3s ease;
+        }
+
+        .module-card:hover .module-icon {
+            transform: rotate(15deg) scale(1.1);
+        }
+
+        .module-title {
+            font-size: 1.3rem;
+            color: var(--line-color);
+            margin-bottom: 0.8rem;
+            font-weight: bold;
+        }
+
+        .module-desc {
+            font-size: 0.9rem;
+            color: var(--text-color);
+            line-height: 1.5;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            background-color: transparent;
+            color: var(--line-color);
+            border: 2px solid var(--line-color);
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:hover {
+            background-color: var(--line-color);
+            color: var(--bg-color);
+            transform: translateY(-2px);
+            box-shadow: 4px 4px 0px rgba(44, 44, 44, 0.3);
+        }
+
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:hover::after {
+            width: 300px;
+            height: 300px;
+        }
+
+        .story-panel {
+            background-color: var(--card-bg);
+            border: 2px solid var(--line-color);
+            border-radius: 8px;
+            padding: 2rem;
+            margin-top: 3rem;
+            animation: fadeIn 1.2s ease-out;
+            position: relative;
+        }
+
+        .story-panel::before {
+            content: '📜';
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            background-color: var(--bg-color);
+            padding: 0 10px;
+            font-size: 1.5rem;
+        }
+
+        .story-content {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: var(--text-color);
+        }
+
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .floating-code {
+            position: absolute;
+            color: rgba(44, 44, 44, 0.05);
+            font-size: 1.2rem;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(245, 241, 230, 0.95);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background-color: var(--card-bg);
+            border: 3px solid var(--line-color);
+            border-radius: 8px;
+            padding: 2rem;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(50px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--line-color);
+            transition: transform 0.3s ease;
+        }
+
+        .close-btn:hover {
+            transform: rotate(90deg);
+        }
+
+        .question-text {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            color: var(--line-color);
+            line-height: 1.6;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .option-btn {
+            padding: 1rem;
+            background-color: transparent;
+            border: 2px solid var(--line-color);
+            border-radius: 4px;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .option-btn:hover {
+            background-color: var(--line-color);
+            color: var(--bg-color);
+            transform: translateX(10px);
+        }
+
+        .feedback {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            border-radius: 4px;
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .feedback.correct {
+            background-color: rgba(76, 175, 80, 0.2);
+            border: 2px solid #4caf50;
+            color: #2e7d32;
+        }
+
+        .feedback.incorrect {
+            background-color: rgba(244, 67, 54, 0.2);
+            border: 2px solid #f44336;
+            color: #c62828;
+        }
+
+        .next-btn {
+            margin-top: 1rem;
+            padding: 0.8rem 1.5rem;
+            background-color: var(--line-color);
+            color: var(--bg-color);
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            display: none;
+            transition: all 0.3s ease;
+        }
+
+        .next-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 4px 4px 0px rgba(44, 44, 44, 0.3);
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 2rem;
+            padding: 1rem;
+            background-color: var(--card-bg);
+            border: 2px solid var(--line-color);
+            border-radius: 8px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--line-color);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-color);
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-elements" id="floatingElements"></div>
+    
+    <div class="container">
+        <header>
+            <h1>Code Mastery Journey</h1>
+            <p>从概念到精通 · Python & C++ 学习工具</p>
+        </header>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-value" id="scoreValue">0</div>
+                <div class="stat-label">得分</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="levelValue">1</div>
+                <div class="stat-label">等级</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="questionsValue">0/20</div>
+                <div class="stat-label">问题</div>
+            </div>
+        </div>
+
+        <div class="module-grid">
+            <div class="module-card" onclick="openModule('python')">
+                <div class="module-icon">🐍</div>
+                <div class="module-title">Python 基础</div>
+                <div class="module-desc">从变量、数据类型到函数、类，掌握Python核心概念</div>
+                <div class="btn">开始学习</div>
+            </div>
+
+            <div class="module-card" onclick="openModule('crawler')">
+                <div class="module-icon">🕷️</div>
+                <div class="module-title">Python 爬虫</div>
+                <div class="module-desc">模拟浏览器行为，学习requests、BeautifulSoup和Scrapy</div>
+                <div class="btn">开始学习</div>
+            </div>
+
+            <div class="module-card" onclick="openModule('cpp')">
+                <div class="module-icon">⚡</div>
+                <div class="module-title">C++ 基础</div>
+                <div class="module-desc">指针、内存管理、面向对象，夯实C++根基</div>
+                <div class="btn">开始学习</div>
+            </div>
+
+            <div class="module-card" onclick="openModule('game')">
+                <div class="module-icon">🎮</div>
+                <div class="module-title">C++ 游戏开发</div>
+                <div class="module-desc">SFML/OpenGL库，2D/3D游戏实战开发</div>
+                <div class="btn">开始学习</div>
+            </div>
+        </div>
+
+        <div class="story-panel">
+            <div class="story-content" id="storyContent">
+                <h3>🎭 学习之旅剧情</h3>
+                <p>欢迎来到Code Mastery世界！你是一位年轻的代码学徒，即将踏上成为编程大师的旅程。</p>
+                <br>
+                <p>在这个世界里，知识就是力量。每掌握一个概念，你的代码之力就会增强一分。从Python的基础语法到复杂的爬虫系统，从C++的内存管理到震撼的3D游戏开发，每一步都将让你离大师更近一步。</p>
+                <br>
+                <p>准备好了吗？选择你的第一个学习模块，开始你的传奇之旅吧！</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="questionModal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div id="modalBody">
+                <div class="question-text" id="questionText"></div>
+                <div class="options" id="optionsContainer"></div>
+                <div class="feedback" id="feedback"></div>
+                <button class="next-btn" id="nextBtn" onclick="nextQuestion()">下一题</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 学习数据
+        const learningData = {
+            python: [
+                {
+                    question: "Python中，以下哪个不是基本数据类型？",
+                    options: ["int", "float", "char", "str"],
+                    correct: 2,
+                    explanation: "Python中没有char类型，单个字符也用str表示"
+                },
+                {
+                    question: "如何定义一个Python函数？",
+                    options: ["function myFunc():", "def myFunc():", "func myFunc():", "define myFunc():"],
+                    correct: 1,
+                    explanation: "Python使用def关键字定义函数"
+                },
+                {
+                    question: "Python列表的索引从多少开始？",
+                    options: ["1", "0", "-1", "任意值"],
+                    correct: 1,
+                    explanation: "Python列表索引从0开始"
+                }
+            ],
+            crawler: [
+                {
+                    question: "requests库中，用于发送GET请求的方法是？",
+                    options: ["requests.post()", "requests.get()", "requests.send()", "requests.fetch()"],
+                    correct: 1,
+                    explanation: "requests.get()用于发送GET请求"
+                },
+                {
+                    question: "BeautifulSoup主要用于什么？",
+                    options: ["发送HTTP请求", "解析HTML/XML", "存储数据", "加密数据"],
+                    correct: 1,
+                    explanation: "BeautifulSoup是HTML/XML解析库"
+                },
+                {
+                    question: "模拟浏览器请求时，通常需要设置什么？",
+                    options: ["Cookie", "User-Agent", "Referer", "以上都是"],
+                    correct: 3,
+                    explanation: "完整的浏览器模拟需要设置多个请求头"
+                }
+            ],
+            cpp: [
+                {
+                    question: "C++中，用于动态分配内存的关键字是？",
+                    options: ["malloc", "alloc", "new", "create"],
+                    correct: 2,
+                    explanation: "C++使用new关键字动态分配内存"
+                },
+                {
+                    question: "以下哪个是正确的指针声明？",
+                    options: ["int p;", "int *p;", "pointer int p;", "ptr int p;"],
+                    correct: 1,
+                    explanation: "int *p; 是正确的指针声明方式"
+                },
+                {
+                    question: "C++类的构造函数名称与什么相同？",
+                    options: ["任意名称", "类名", "main", "init"],
+                    correct: 1,
+                    explanation: "构造函数名称必须与类名相同"
+                }
+            ],
+            game: [
+                {
+                    question: "SFML库主要用于开发什么类型的游戏？",
+                    options: ["仅3D游戏", "仅2D游戏", "2D和部分3D游戏", "文字游戏"],
+                    correct: 2,
+                    explanation: "SFML主要支持2D游戏，也可用于简单3D"
+                },
+                {
+                    question: "OpenGL是什么类型的库？",
+                    options: ["游戏引擎", "图形渲染API", "物理引擎", "音频库"],
+                    correct: 1,
+                    explanation: "OpenGL是跨平台的图形渲染API"
+                },
+                {
+                    question: "游戏循环中通常不包含哪个部分？",
+                    options: ["事件处理", "逻辑更新", "渲染绘制", "文件下载"],
+                    correct: 3,
+                    explanation: "标准游戏循环包含事件处理、逻辑更新和渲染"
+                }
+            ]
+        };
+
+        let currentModule = '';
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let level = 1;
+        let totalQuestions = 0;
+
+        // 创建浮动代码元素
+        function createFloatingElements() {
+            const codes = ['print()', 'class', 'if', 'for', 'while', 'def', '#include', 'int main()', 'vector', 'string'];
+            const container = document.getElementById('floatingElements');
+            
+            for (let i = 0; i < 15; i++) {
+                const element = document.createElement('div');
+                element.className = 'floating-code';
+                element.textContent = codes[Math.floor(Math.random() * codes.length)];
+                element.style.left = Math.random() * 100 + '%';
+                element.style.top = Math.random() * 100 + '%';
+                element.style.animationDelay = Math.random() * 6 + 's';
+                element.style.fontSize = (Math.random() * 1 + 0.8) + 'rem';
+                container.appendChild(element);
+            }
+        }
+
+        function openModule(module) {
+            currentModule = module;
+            currentQuestionIndex = 0;
+            showQuestion();
+            document.getElementById('questionModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('questionModal').style.display = 'none';
+        }
+
+        function showQuestion() {
+            const questions = learningData[currentModule];
+            if (currentQuestionIndex >= questions.length) {
+                showModuleComplete();
+                return;
+            }
+
+            const q = questions[currentQuestionIndex];
+            document.getElementById('questionText').textContent = `问题 ${currentQuestionIndex + 1}: ${q.question}`;
+            
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+            
+            q.options.forEach((option, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.textContent = option;
+                btn.onclick = () => checkAnswer(index);
+                optionsContainer.appendChild(btn);
+            });
+
+            document.getElementById('feedback').style.display = 'none';
+            document.getElementById('nextBtn').style.display = 'none';
+        }
+
+        function checkAnswer(selectedIndex) {
+            const questions = learningData[currentModule];
+            const q = questions[currentQuestionIndex];
+            const feedback = document.getElementById('feedback');
+            const options = document.querySelectorAll('.option-btn');
+            
+            options.forEach((btn, index) => {
+                btn.disabled = true;
+                if (index === q.correct) {
+                    btn.style.backgroundColor = '#4caf50';
+                    btn.style.color = 'white';
+                } else if (index === selectedIndex && selectedIndex !== q.correct) {
+                    btn.style.backgroundColor = '#f44336';
+                    btn.style.color = 'white';
+                }
+            });
+
+            feedback.textContent = selectedIndex === q.correct ? 
+                `✅ 正确！${q.explanation}` : 
+                `❌ 错误。正确答案是: ${q.options[q.correct]}。${q.explanation}`;
+            
+            feedback.className = 'feedback ' + (selectedIndex === q.correct ? 'correct' : 'incorrect');
+            feedback.style.display = 'block';
+            document.getElementById('nextBtn').style.display = 'inline-block';
+
+            if (selectedIndex === q.correct) {
+                score += 10 * level;
+                updateStats();
+            }
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            totalQuestions++;
+            updateProgress();
+            showQuestion();
+        }
+
+        function showModuleComplete() {
+            const modalBody = document.getElementById('modalBody');
+            modalBody.innerHTML = `
+                <div style="text-align: center;">
+                    <h2 style="color: var(--line-color); margin-bottom: 1rem;">🎉 模块完成!</h2>
+                    <p style="margin-bottom: 1.5rem;">你已经完成了${currentModule}模块的学习！</p>
+                    <p style="margin-bottom: 1.5rem;">当前得分: ${score} | 等级: ${level}</p>
+                    <button class="btn" onclick="closeModal(); updateStory();">继续旅程</button>
+                </div>
+            `;
+            
+            level++;
+            updateStats();
+        }
+
+        function updateProgress() {
+            const progress = (totalQuestions / 20) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+
+        function updateStats() {
+            document.getElementById('scoreValue').textContent = score;
+            document.getElementById('levelValue').textContent = level;
+            document.getElementById('questionsValue').textContent = `${totalQuestions}/20`;
+        }
+
+        function updateStory() {
+            const stories = [
+                "你掌握了Python基础！现在你可以用代码解决日常问题了。前方的路更加宽广...",
+                "爬虫技能已解锁！你现在可以收集网络上的信息了。但记住要遵守robots.txt规则！",
+                "C++基础牢固！你理解了内存的奥秘，这是成为高手的关键一步。",
+                "游戏开发入门！你已经可以用SFML创建自己的2D游戏了。下一个目标是3D世界！"
+            ];
+            
+            const storyIndex = Math.min(Math.floor(totalQuestions / 5), stories.length - 1);
+            document.getElementById('storyContent').innerHTML = `
+                <h3>🎭 学习之旅剧情</h3>
+                <p>${stories[storyIndex]}</p>
+                <br>
+                <p>继续前进，更多的挑战和奖励在等待着你！</p>
+            `;
+        }
+
+        // 初始化
+        createFloatingElements();
+        
+        // 关闭模态框点击外部
+        window.onclick = function(event) {
+            const modal = document.getElementById('questionModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
